@@ -1,0 +1,57 @@
+name: Deploy CropMind to Azure VM (Docker)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Bootstrap & Deploy Docker Container on Azure VM
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          MCP_ENDPOINT_VAL: ${{ secrets.MCP_ENDPOINT }}
+        with:
+          host: ${{ secrets.AZURE_VM_HOST }}
+          username: ${{ secrets.AZURE_VM_USER }}
+          password: ${{ secrets.AZURE_VM_PASSWORD }}
+          envs: MCP_ENDPOINT_VAL
+          port: 22
+          script: |
+            set -e
+
+            # 1. Auto-install Docker & Git on a fresh Ubuntu VM if missing
+            if ! command -v docker >/dev/null 2>&1; then
+              sudo apt-get update
+              sudo apt-get install -y docker.io docker-compose-v2 git
+              sudo systemctl enable --now docker
+              sudo usermod -aG docker "$USER" || true
+            fi
+
+            mkdir -p ~/models
+
+            # 2. Clone repo on first deploy, or pull latest changes on subsequent pushes
+            if [ ! -d ~/smart_agri_project/.git ]; then
+              git clone https://github.com/pavandoddavarapu/capstone_K4C0485.git ~/smart_agri_project
+            else
+              cd ~/smart_agri_project
+              git fetch origin main
+              git reset --hard origin/main
+            fi
+
+            cd ~/smart_agri_project
+
+            # 3. Write .env from GitHub Secret (if provided) so XiaoZhi MCP works automatically
+            if [ -n "$MCP_ENDPOINT_VAL" ]; then
+              printf 'MCP_ENDPOINT=%s\n' "$MCP_ENDPOINT_VAL" > .env
+            elif [ ! -f .env ]; then
+              touch .env
+            fi
+
+            # 4. Build and restart the container cleanly
+            sudo docker compose up -d --build
+            sudo docker image prune -f

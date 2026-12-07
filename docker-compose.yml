@@ -1,0 +1,11 @@
+services:
+  cropmind:
+    build: .
+    container_name: cropmind-app
+    restart: unless-stopped
+    ports:
+      - "4001:4001"
+    env_file:
+      - .env
+    volumes:
+      - /home/azureuser/models:/app/models:ro
