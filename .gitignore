@@ -1,0 +1,5 @@
+node_modules/
+ai_service/__pycache__/
+.env
+smart_agri.db
+*.pth

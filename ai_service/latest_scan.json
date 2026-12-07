@@ -1,0 +1,50 @@
+{
+  "confidence": 90.8,
+  "crop": "Grape",
+  "disease_info": {
+    "causes": "Fungus Guignardia bidwellii. Wet, warm spring conditions (21–26 °C).",
+    "fertilizers": "Balanced Potassium (K₂O 100–120 kg/ha). Avoid excessive Nitrogen to limit succulent growth.",
+    "prevention": "Remove mummified fruit and infected canes. Ensure good air circulation.",
+    "symptoms": "Small yellowish-green spots on leaves turning brown with black pycnidia. Mummified fruit.",
+    "treatment": "Apply Mancozeb, Ziram or Myclobutanil at 7–10 day intervals from bud break."
+  },
+  "display_name": "Black Rot (Grape)",
+  "inference_ms": 5320.2,
+  "low_confidence": false,
+  "note": "Classification result from Swin Transformer (swin_base_patch4_window7_224). YOLO bounding-box detection requires separate annotated training data.",
+  "predicted_class": "Grape___Black_rot",
+  "severity": "Severe",
+  "success": true,
+  "supported_crops": [
+    "Apple",
+    "Corn (Maize)",
+    "Grape",
+    "Potato",
+    "Tomato"
+  ],
+  "top5": [
+    {
+      "class": "Grape___Black_rot",
+      "confidence": 90.8
+    },
+    {
+      "class": "Apple___Apple_scab",
+      "confidence": 1.33
+    },
+    {
+      "class": "Tomato___Leaf_Mold",
+      "confidence": 1.19
+    },
+    {
+      "class": "Tomato___Septoria_leaf_spot",
+      "confidence": 1.15
+    },
+    {
+      "class": "Corn_(maize)___Common_rust_",
+      "confidence": 1.07
+    }
+  ],
+  "warning": null,
+  "filename": "grape.jpg",
+  "scanned_at": "2026-12-05T10:02:31.058Z"
+}

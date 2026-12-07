@@ -1,0 +1,7 @@
+node_modules/
+.git/
+.env
+smart_agri.db
+*.pth
+ai_service/__pycache__/
+ai_service/latest_scan.json
